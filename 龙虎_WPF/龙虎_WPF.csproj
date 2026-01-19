@@ -1,0 +1,572 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{76137042-8EB8-4B1E-9C76-CDC0F64599C7}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>单机版跟踪_WPF</RootNamespace>
+    <AssemblyName>单机版跟踪_WPF</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Core\GetTextDisplayWidthHelper.cs" />
+    <Compile Include="Core\JsonHelper.cs" />
+    <Compile Include="Core\ScrollingTextControl.cs" />
+    <Compile Include="Core\UIScrollingLabel.cs" />
+    <Compile Include="Dialog.xaml.cs">
+      <DependentUpon>Dialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\DaLuEntity.cs" />
+    <Compile Include="Entity\DictionaryCloneable.cs" />
+    <Compile Include="Entity\PuKeEntity.cs" />
+    <Compile Include="Entity\ResultInfo.cs" />
+    <Compile Include="Enum\ResultEnum.cs" />
+    <Compile Include="MainWindowViewer.xaml.cs">
+      <DependentUpon>MainWindowViewer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ResultDialog.xaml.cs">
+      <DependentUpon>ResultDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Test.xaml.cs">
+      <DependentUpon>Test.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ValidationWindow.xaml.cs">
+      <DependentUpon>ValidationWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Dialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="MainWindowViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ResultDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Test.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ValidationWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="App.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <Resource Include="Images\r_dt_b.png" />
+    <Resource Include="Images\d_x_b_h.png" />
+    <Resource Include="Images\d_x_xd_b_h.png" />
+    <Resource Include="Images\d_x_zdxd_b_h.png" />
+    <Resource Include="Images\d_x_zd_b_h.png" />
+    <Resource Include="Images\d_z_b_h.png" />
+    <Resource Include="Images\d_z_xd_b_h.png" />
+    <Resource Include="Images\d_z_zdxd_b_h.png" />
+    <Resource Include="Images\d_z_zd_b_h.png" />
+    <Resource Include="Images\r_h_t.png" />
+    <Resource Include="Images\resultdialog_bg.png" />
+    <Resource Include="Images\resultdialog_b_bg.png" />
+    <Resource Include="Images\resultdialog_p_bg.png" />
+    <Resource Include="Images\resultdialog_t_bg.png" />
+    <Resource Include="Images\r_h_zdxd_b_rd.png" />
+    <Resource Include="Images\r_h_b_rd.png" />
+    <Resource Include="Images\r_h_xd_b_rd.png" />
+    <Resource Include="Images\r_h_zd_b_rd.png" />
+    <Resource Include="Images\r_x_b_rd.png" />
+    <Resource Include="Images\r_x_xd_b_rd.png" />
+    <Resource Include="Images\r_x_zdxd_b_rd.png" />
+    <Resource Include="Images\r_x_zd_b_rd.png" />
+    <Resource Include="Images\r_z_b_rd.png" />
+    <Resource Include="Images\r_z_xd_b_rd.png" />
+    <Resource Include="Images\r_z_zdxd_b_rd.png" />
+    <Resource Include="Images\r_z_zd_b_rd.png" />
+    <Resource Include="Images\d_h_b.png" />
+    <Resource Include="Images\d_z6_b.png" />
+    <Resource Include="Images\d_h_xd_b.png" />
+    <Resource Include="Images\d_h_zdxd_b.png" />
+    <Resource Include="Images\d_h_zd_b.png" />
+    <Resource Include="Images\d_z6_xd_b.png" />
+    <Resource Include="Images\d_z6_zdxd_b.png" />
+    <Resource Include="Images\d_z6_zd_b.png" />
+    <Resource Include="Images\b6.png" />
+    <Resource Include="Images\pk\pk_fk_1.png" />
+    <Resource Include="Images\pk\pk_fk_10.png" />
+    <Resource Include="Images\pk\pk_fk_11.png" />
+    <Resource Include="Images\pk\pk_fk_12.png" />
+    <Resource Include="Images\pk\pk_fk_13.png" />
+    <Resource Include="Images\pk\pk_fk_2.png" />
+    <Resource Include="Images\pk\pk_fk_3.png" />
+    <Resource Include="Images\pk\pk_fk_4.png" />
+    <Resource Include="Images\pk\pk_fk_5.png" />
+    <Resource Include="Images\pk\pk_fk_6.png" />
+    <Resource Include="Images\pk\pk_fk_7.png" />
+    <Resource Include="Images\pk\pk_fk_8.png" />
+    <Resource Include="Images\pk\pk_fk_9.png" />
+    <Resource Include="Images\pk\pk_ht_1.png" />
+    <Resource Include="Images\pk\pk_ht_10.png" />
+    <Resource Include="Images\pk\pk_ht_11.png" />
+    <Resource Include="Images\pk\pk_ht_12.png" />
+    <Resource Include="Images\pk\pk_ht_13.png" />
+    <Resource Include="Images\pk\pk_ht_2.png" />
+    <Resource Include="Images\pk\pk_ht_3.png" />
+    <Resource Include="Images\pk\pk_ht_4.png" />
+    <Resource Include="Images\pk\pk_ht_5.png" />
+    <Resource Include="Images\pk\pk_ht_6.png" />
+    <Resource Include="Images\pk\pk_ht_7.png" />
+    <Resource Include="Images\pk\pk_ht_8.png" />
+    <Resource Include="Images\pk\pk_ht_9.png" />
+    <Resource Include="Images\pk\pk_hx_1.png" />
+    <Resource Include="Images\pk\pk_hx_10.png" />
+    <Resource Include="Images\pk\pk_hx_11.png" />
+    <Resource Include="Images\pk\pk_hx_12.png" />
+    <Resource Include="Images\pk\pk_hx_13.png" />
+    <Resource Include="Images\pk\pk_hx_2.png" />
+    <Resource Include="Images\pk\pk_hx_3.png" />
+    <Resource Include="Images\pk\pk_hx_4.png" />
+    <Resource Include="Images\pk\pk_hx_5.png" />
+    <Resource Include="Images\pk\pk_hx_6.png" />
+    <Resource Include="Images\pk\pk_hx_7.png" />
+    <Resource Include="Images\pk\pk_hx_8.png" />
+    <Resource Include="Images\pk\pk_hx_9.png" />
+    <Resource Include="Images\pk\pk_h_fk_1.png" />
+    <Resource Include="Images\pk\pk_h_fk_10.png" />
+    <Resource Include="Images\pk\pk_h_fk_11.png" />
+    <Resource Include="Images\pk\pk_h_fk_12.png" />
+    <Resource Include="Images\pk\pk_h_fk_13.png" />
+    <Resource Include="Images\pk\pk_h_fk_2.png" />
+    <Resource Include="Images\pk\pk_h_fk_3.png" />
+    <Resource Include="Images\pk\pk_h_fk_4.png" />
+    <Resource Include="Images\pk\pk_h_fk_5.png" />
+    <Resource Include="Images\pk\pk_h_fk_6.png" />
+    <Resource Include="Images\pk\pk_h_fk_7.png" />
+    <Resource Include="Images\pk\pk_h_fk_8.png" />
+    <Resource Include="Images\pk\pk_h_fk_9.png" />
+    <Resource Include="Images\pk\pk_h_ht_1.png" />
+    <Resource Include="Images\pk\pk_h_ht_10.png" />
+    <Resource Include="Images\pk\pk_h_ht_11.png" />
+    <Resource Include="Images\pk\pk_h_ht_12.png" />
+    <Resource Include="Images\pk\pk_h_ht_13.png" />
+    <Resource Include="Images\pk\pk_h_ht_2.png" />
+    <Resource Include="Images\pk\pk_h_ht_3.png" />
+    <Resource Include="Images\pk\pk_h_ht_4.png" />
+    <Resource Include="Images\pk\pk_h_ht_5.png" />
+    <Resource Include="Images\pk\pk_h_ht_6.png" />
+    <Resource Include="Images\pk\pk_h_ht_7.png" />
+    <Resource Include="Images\pk\pk_h_ht_8.png" />
+    <Resource Include="Images\pk\pk_h_ht_9.png" />
+    <Resource Include="Images\pk\pk_h_hx_1.png" />
+    <Resource Include="Images\pk\pk_h_hx_10.png" />
+    <Resource Include="Images\pk\pk_h_hx_11.png" />
+    <Resource Include="Images\pk\pk_h_hx_12.png" />
+    <Resource Include="Images\pk\pk_h_hx_13.png" />
+    <Resource Include="Images\pk\pk_h_hx_2.png" />
+    <Resource Include="Images\pk\pk_h_hx_3.png" />
+    <Resource Include="Images\pk\pk_h_hx_4.png" />
+    <Resource Include="Images\pk\pk_h_hx_5.png" />
+    <Resource Include="Images\pk\pk_h_hx_6.png" />
+    <Resource Include="Images\pk\pk_h_hx_7.png" />
+    <Resource Include="Images\pk\pk_h_hx_8.png" />
+    <Resource Include="Images\pk\pk_h_hx_9.png" />
+    <Resource Include="Images\pk\pk_h_mh_1.png" />
+    <Resource Include="Images\pk\pk_h_mh_10.png" />
+    <Resource Include="Images\pk\pk_h_mh_11.png" />
+    <Resource Include="Images\pk\pk_h_mh_12.png" />
+    <Resource Include="Images\pk\pk_h_mh_13.png" />
+    <Resource Include="Images\pk\pk_h_mh_2.png" />
+    <Resource Include="Images\pk\pk_h_mh_3.png" />
+    <Resource Include="Images\pk\pk_h_mh_4.png" />
+    <Resource Include="Images\pk\pk_h_mh_5.png" />
+    <Resource Include="Images\pk\pk_h_mh_6.png" />
+    <Resource Include="Images\pk\pk_h_mh_7.png" />
+    <Resource Include="Images\pk\pk_h_mh_8.png" />
+    <Resource Include="Images\pk\pk_h_mh_9.png" />
+    <Resource Include="Images\pk\pk_mh_1.png" />
+    <Resource Include="Images\pk\pk_mh_10.png" />
+    <Resource Include="Images\pk\pk_mh_11.png" />
+    <Resource Include="Images\pk\pk_mh_12.png" />
+    <Resource Include="Images\pk\pk_mh_13.png" />
+    <Resource Include="Images\pk\pk_mh_2.png" />
+    <Resource Include="Images\pk\pk_mh_3.png" />
+    <Resource Include="Images\pk\pk_mh_4.png" />
+    <Resource Include="Images\pk\pk_mh_5.png" />
+    <Resource Include="Images\pk\pk_mh_6.png" />
+    <Resource Include="Images\pk\pk_mh_7.png" />
+    <Resource Include="Images\pk\pk_mh_8.png" />
+    <Resource Include="Images\pk\pk_mh_9.png" />
+    <Resource Include="Images\he.png" />
+    <Resource Include="Images\xian.png" />
+    <Resource Include="Images\zhuang.png" />
+    <Resource Include="Images\b6_bg.png" />
+    <Resource Include="Images\he_bg.png" />
+    <Resource Include="Images\xian_bg.png" />
+    <Resource Include="Images\zhuang_bg.png" />
+    <Resource Include="Images\bg.jpg" />
+    <Resource Include="Images\r_b6_xd_b.png" />
+    <Resource Include="Images\r_b6_zdxd_b.png" />
+    <Resource Include="Images\r_b6_zd_b.png" />
+    <Resource Include="Images\r_b6_b.png" />
+    <Resource Include="Images\b6_xd.png" />
+    <Resource Include="Images\b6_zd.png" />
+    <Resource Include="Images\b6_zdxd.png" />
+    <Resource Include="Images\he_xd.png" />
+    <Resource Include="Images\he_zd.png" />
+    <Resource Include="Images\he_zdxd.png" />
+    <Resource Include="Images\xian_xd.png" />
+    <Resource Include="Images\xian_zd.png" />
+    <Resource Include="Images\xian_zdxd.png" />
+    <Resource Include="Images\zhuang_xd.png" />
+    <Resource Include="Images\zhuang_zd.png" />
+    <Resource Include="Images\zhuang_zdxd.png" />
+    <Resource Include="Images\d_x_b_jy.png" />
+    <Resource Include="Images\d_x_xd_b_jy.png" />
+    <Resource Include="Images\d_x_zdxd_b_jy.png" />
+    <Resource Include="Images\d_x_zd_b_jy.png" />
+    <Resource Include="Images\d_z_b_jy.png" />
+    <Resource Include="Images\d_z_xd_b_jy.png" />
+    <Resource Include="Images\d_z_zdxd_b_jy.png" />
+    <Resource Include="Images\d_z_zd_b_jy.png" />
+    <Resource Include="Images\d_x_b_jy_h.png" />
+    <Resource Include="Images\d_x_xd_b_jy_h.png" />
+    <Resource Include="Images\d_x_zdxd_b_jy_h.png" />
+    <Resource Include="Images\d_x_zd_b_jy_h.png" />
+    <Resource Include="Images\d_z_b_jy_h.png" />
+    <Resource Include="Images\d_z_xd_b_jy_h.png" />
+    <Resource Include="Images\d_z_zdxd_b_jy_h.png" />
+    <Resource Include="Images\d_z_zd_b_jy_h.png" />
+    <Resource Include="Images\d_z6_b_h.png" />
+    <Resource Include="Images\d_z6_xd_b_h.png" />
+    <Resource Include="Images\d_z6_zdxd_b_h.png" />
+    <Resource Include="Images\d_z6_zd_b_h.png" />
+    <Resource Include="Images\he_d.png" />
+    <Resource Include="Images\r_h_d_b.png" />
+    <Resource Include="Images\r_x_d_b.png" />
+    <Resource Include="Images\r_z_d_b.png" />
+    <Resource Include="Images\xian_d.png" />
+    <Resource Include="Images\zhuang_d.png" />
+    <Content Include="banker_pair.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="dui.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="hu.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Images\d_x_d_b.png" />
+    <Resource Include="Images\d_z_d_b.png" />
+    <Resource Include="Images\d_x_d_b_h.png" />
+    <Resource Include="Images\d_z_d_b_h.png" />
+    <Resource Include="Images\r_p_b.png" />
+    <Resource Include="Images\tj_item_bg.png" />
+    <Resource Include="Images\r_h_d_b_rd.png" />
+    <Resource Include="Images\r_x_d_b_rd.png" />
+    <Resource Include="Images\r_z_d_b_rd.png" />
+    <Resource Include="Images\r_xd_b.png" />
+    <Resource Include="Images\r_zd_b.png" />
+    <Content Include="long.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="player_pair.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Tracking.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Chxh.Core\Chxh.Core.csproj">
+      <Project>{a5058366-b2c1-49b4-a8df-8c866fea188e}</Project>
+      <Name>Chxh.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\cx_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\h_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\hx_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\set_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\sy_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\tc_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\x_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\xd_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\xwl_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\yjjt_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\z_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\zd_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\zwl_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\dl_bg_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\dyz_bg_s.png" />
+    <Resource Include="Images\sxl_bg_s.png" />
+    <Resource Include="Images\xl_bg_s.png" />
+    <Resource Include="Images\xql_bg_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\result_bg_s.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\hongshiyuan.png" />
+    <Resource Include="Images\hongxian.png" />
+    <Resource Include="Images\hongxianquan.png" />
+    <Resource Include="Images\lanshiyuan.png" />
+    <Resource Include="Images\lanxian.png" />
+    <Resource Include="Images\lanxianquan.png" />
+    <Resource Include="Images\d_x_s.png" />
+    <Resource Include="Images\d_x_xd_s.png" />
+    <Resource Include="Images\d_x_zdxd_s.png" />
+    <Resource Include="Images\d_x_zd_s.png" />
+    <Resource Include="Images\d_z_s.png" />
+    <Resource Include="Images\d_z_xd_s.png" />
+    <Resource Include="Images\d_z_zdxd_s.png" />
+    <Resource Include="Images\d_z_zd_s.png" />
+    <Resource Include="Images\r_h_s.png" />
+    <Resource Include="Images\r_h_xd_s.png" />
+    <Resource Include="Images\r_h_zdxd_s.png" />
+    <Resource Include="Images\r_h_zd_s.png" />
+    <Resource Include="Images\r_x_s.png" />
+    <Resource Include="Images\r_x_xd_s.png" />
+    <Resource Include="Images\r_x_zdxd_s.png" />
+    <Resource Include="Images\r_x_zd_s.png" />
+    <Resource Include="Images\r_z_s.png" />
+    <Resource Include="Images\r_z_xd_s.png" />
+    <Resource Include="Images\r_z_zdxd_s.png" />
+    <Resource Include="Images\r_z_zd_s.png" />
+    <Resource Include="Images\xd_c_s.png" />
+    <Resource Include="Images\zd_c_s.png" />
+    <Resource Include="Images\banker.mp3" />
+    <Resource Include="Images\banker_pair.mp3" />
+    <Resource Include="Images\h_c_s.png" />
+    <Resource Include="Images\player.mp3" />
+    <Resource Include="Images\player_pair.mp3" />
+    <Resource Include="Images\tie.mp3" />
+    <Resource Include="Images\x_c_s.png" />
+    <Resource Include="Images\z_c_s.png" />
+    <Resource Include="Images\close.png" />
+    <Resource Include="Images\dialog_bg.png" />
+    <Resource Include="Images\bg_b.png" />
+    <Resource Include="Images\cx_b.png" />
+    <Resource Include="Images\dl_bg_b.png" />
+    <Resource Include="Images\dyz_bg_b.png" />
+    <Resource Include="Images\d_x_b.png" />
+    <Resource Include="Images\d_x_xd_b.png" />
+    <Resource Include="Images\d_x_zdxd_b.png" />
+    <Resource Include="Images\d_x_zd_b.png" />
+    <Resource Include="Images\d_z_b.png" />
+    <Resource Include="Images\d_z_xd_b.png" />
+    <Resource Include="Images\d_z_zdxd_b.png" />
+    <Resource Include="Images\d_z_zd_b.png" />
+    <Resource Include="Images\hx_b.png" />
+    <Resource Include="Images\h_b.png" />
+    <Resource Include="Images\h_c_b.png" />
+    <Resource Include="Images\r_h_b.png" />
+    <Resource Include="Images\r_h_xd_b.png" />
+    <Resource Include="Images\r_h_zdxd_b.png" />
+    <Resource Include="Images\r_h_zd_b.png" />
+    <Resource Include="Images\r_x_b.png" />
+    <Resource Include="Images\r_x_xd_b.png" />
+    <Resource Include="Images\r_x_zdxd_b.png" />
+    <Resource Include="Images\r_x_zd_b.png" />
+    <Resource Include="Images\r_z_b.png" />
+    <Resource Include="Images\r_z_xd_b.png" />
+    <Resource Include="Images\r_z_zdxd_b.png" />
+    <Resource Include="Images\r_z_zd_b.png" />
+    <Resource Include="Images\set_b.png" />
+    <Resource Include="Images\sxl_bg_b.png" />
+    <Resource Include="Images\sy_b.png" />
+    <Resource Include="Images\tc_b.png" />
+    <Resource Include="Images\xd_b.png" />
+    <Resource Include="Images\xd_c_b.png" />
+    <Resource Include="Images\xl_bg_b.png" />
+    <Resource Include="Images\xql_bg_b.png" />
+    <Resource Include="Images\xwl_b.png" />
+    <Resource Include="Images\x_b.png" />
+    <Resource Include="Images\x_c_b.png" />
+    <Resource Include="Images\yjjt_b.png" />
+    <Resource Include="Images\zd_b.png" />
+    <Resource Include="Images\zd_c_b.png" />
+    <Resource Include="Images\zwl_b.png" />
+    <Resource Include="Images\z_b.png" />
+    <Resource Include="Images\z_c_b.png" />
+    <Resource Include="Images\result_bg_b.png" />
+    <Resource Include="Images\hongshiyuan_b.png" />
+    <Resource Include="Images\hongxianquan_b.png" />
+    <Resource Include="Images\hongxian_b.png" />
+    <Resource Include="Images\lanshiyuan_b.png" />
+    <Resource Include="Images\lanxianquan_b.png" />
+    <Resource Include="Images\lanxian_b.png" />
+    <Resource Include="Images\sy_c_b.png" />
+    <Resource Include="Images\sy_c_s.png" />
+    <Resource Include="Images\bg_hong_b.png" />
+    <Resource Include="Images\bg_hong_s.png" />
+    <Resource Include="Images\bg_huang_b.png" />
+    <Resource Include="Images\bg_huang_s.png" />
+    <Resource Include="Images\bg_lv_b.png" />
+    <Resource Include="Images\bg_lv_s.png" />
+    <Resource Include="Images\bg_zi_b.png" />
+    <Resource Include="Images\bg_zi_s.png" />
+    <Resource Include="Images\ph_hong.png" />
+    <Resource Include="Images\ph_hong_c.png" />
+    <Resource Include="Images\ph_huang.png" />
+    <Resource Include="Images\ph_huang_c.png" />
+    <Resource Include="Images\ph_lv.png" />
+    <Resource Include="Images\ph_lv_c.png" />
+    <Resource Include="Images\ph_zi.png" />
+    <Resource Include="Images\ph_zi_c.png" />
+    <Content Include="tie.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 和 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.4.5">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 4.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

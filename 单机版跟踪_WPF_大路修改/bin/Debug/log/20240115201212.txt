@@ -1,0 +1,1 @@
+[{"ID":"356","Result":"1","BootsNumber":"4","InningsNumber":"1","DianShu":"-1","JiYing":"0","CreateDate":"2024/1/15/周一 20:11:31"},{"ID":"357","Result":"2","BootsNumber":"4","InningsNumber":"2","DianShu":"-1","JiYing":"0","CreateDate":"2024/1/15/周一 20:11:33"}]

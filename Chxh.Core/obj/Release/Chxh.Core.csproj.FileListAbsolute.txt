@@ -1,0 +1,5 @@
+D:\项目\TrackingNew\trunk\单机版跟踪_Vegas_HuanPi_1\Chxh.Core\bin\Release\Chxh.Core.dll
+D:\项目\TrackingNew\trunk\单机版跟踪_Vegas_HuanPi_1\Chxh.Core\bin\Release\Chxh.Core.pdb
+D:\项目\TrackingNew\trunk\单机版跟踪_Vegas_HuanPi_1\Chxh.Core\obj\Release\Chxh.Core.csproj.CoreCompileInputs.cache
+D:\项目\TrackingNew\trunk\单机版跟踪_Vegas_HuanPi_1\Chxh.Core\obj\Release\Chxh.Core.dll
+D:\项目\TrackingNew\trunk\单机版跟踪_Vegas_HuanPi_1\Chxh.Core\obj\Release\Chxh.Core.pdb
